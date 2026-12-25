@@ -1,5 +1,7 @@
 # Harbour House — Hotel Management System
 
+![Harbour House logo](logo.svg)
+
 A responsive, browser-only front desk operations demo built with plain HTML, CSS and JavaScript. Harbour House is a fictional hotel; the ten rooms, reservations and rates are synthetic, and the application automatically generates fictional guest labels.
 
 ## Run the demo
@@ -12,17 +14,26 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000/. There are no external assets, dependencies, accounts or backend services.
 
-## What you can do
+## Ten front desk workflows
 
-- View today's occupied and available room inventory, anticipated arrivals and departures, and a simulated nightly revenue estimate.
-- Browse ten room types/units and filter reservations by their current status.
-- Choose dates to find available rooms and create a reservation with an automatic fictional guest label.
-- Check in eligible reservations, check out current guests, or cancel a reservation.
-- Reset the demo dataset using the reset button. Reservation state is persisted in the browser's local storage where available.
+The dashboard includes a directory linking directly to these working sections:
+
+1. Daily overview: occupied/available rooms, arrivals, departures and simulated nightly revenue.
+2. Room inventory: ten units, room-type and availability/status filters.
+3. Availability search: find rooms for a date range with an estimated fictional rate.
+4. Reservation register: view stays and filter by reservation status.
+5. Create reservation: add a collision-checked reservation with an automatically generated fictional guest label.
+6. Guest check-in: requires an eligible arrival, no maintenance ticket, no remaining guest and a ready room.
+7. Checkout and cancellation: close a current stay or cancel a reservation, releasing date inventory; checkout marks the room as needing cleaning.
+8. Housekeeping: filter rooms by condition, advance Ready → Needs cleaning → Cleaning → Ready and review the condition history.
+9. Maintenance: open fixed-category fictional tickets, view open/resolved history, see impacted upcoming reservations and resolve tickets.
+10. Forward occupancy forecast: filter by date range and room type, inspect room-night demand, blocked inventory and simulated projected rates, download CSV.
+
+Reset the workspace to the original synthetic dataset using the reset button. Reservation, maintenance and housekeeping state persist together in local storage where available. The new workspace migrates the former version's valid reservation data without deleting it.
 
 ## Reservation rules
 
-Arrival must be today or later and checkout must follow arrival. Stays are limited to 30 nights for this demo. Room bookings use half-open date ranges: the arrival date is included, the departure date is excluded. An existing reserved or checked-in stay blocks overlapping reservations for the same room. Check-in requires today's date to be within the stay period and the previous guest to have checked out, even on a back-to-back date boundary. Checked-in rooms count as physically occupied until checkout. The app represents a single front desk and one local operational day; reload the page after midnight.
+Arrival must be today or later and checkout must follow arrival. Stays are limited to 30 nights for this demo. Room bookings use half-open date ranges: the arrival date is included, the departure date is excluded. An existing reserved or checked-in stay blocks overlapping reservations for the same room. Check-in requires today's date to be within the stay period and the previous guest to have checked out, even on a back-to-back date boundary. Checked-in rooms count as physically occupied until checkout. Maintenance cannot be started on an occupied room. Open tickets block new reservations and check-in; existing reservations are kept and surfaced as impacted, because this demo does not relocate guests. Resolving a ticket does not immediately make the room check-in ready: it marks the room as needing cleaning. Housekeeping transitions are disallowed for occupied or currently maintained rooms. The app represents a single front desk and one local operational day; reload the page after midnight.
 
 ```mermaid
 flowchart LR
@@ -41,6 +52,10 @@ flowchart LR
 
 `model.js` implements dates, inventory, reservation creation and status transitions; `app.js` renders the UI and stores state. The CSS is responsive with keyboard focus indicators, labelled controls, accessible status messaging and scrollable tables.
 
+## Forecast and operational history
+
+The forward forecast aggregates current Reserved and Checked in stays over a date range of at most 31 nights, for all room types or a selected room type. It shows total capacity, booked rooms, currently blocked rooms (the current open-ticket snapshot rather than a future maintenance schedule), overlaps between booked and blocked rooms, and projected rate totals. It is not actual historical occupancy or posted revenue. CSV content is generated in the browser from the filtered report. Housekeeping condition changes and maintenance tickets are retained only in local demo storage until reset.
+
 ## GitHub Pages
 
 In the repository's Settings → Pages, select **Deploy from a branch**, choose **main** and **/ (root)**, then save. The site is static; no build step or server is required. All asset paths are relative, so it runs under a GitHub Pages project path.
@@ -54,7 +69,7 @@ node --test test.js
 node --check app.js
 ```
 
-The tests cover seeded inventory, date arithmetic, conflicting and adjacent bookings, invalid inputs, check-in/out, cancellation, previous guest occupancy and local persistence. CI runs on pushes and pull requests.
+The tests cover seeded inventory, date arithmetic, conflicting and adjacent bookings, invalid inputs, check-in/out, cancellation, previous guest occupancy and local persistence, workspace migration, maintenance rules, housekeeping transitions and condition history, forecast filters and CSV output. CI runs on pushes and pull requests.
 
 ## Limitations and privacy
 

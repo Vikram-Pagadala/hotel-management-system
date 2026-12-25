@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="styles.css">
 <script defer src="model.js"></script>
 <script defer src="app.js"></script>
-</head>
+<link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
 <body>
 <a class="skip-link" href="#main">Skip to dashboard</a>
 <div class="shell">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-icon" aria-hidden="true">H<span>H</span></div><div><strong>Harbour House</strong><small>HOTEL OPERATIONS</small></div></div>
+  <div class="brand"><div class="brand-icon" aria-hidden="true"><img src="./mark.svg" alt="" width="44" height="44"></div><div><strong>Harbour House</strong><small>HOTEL OPERATIONS</small></div></div>
   <div class="nav-caption">WORKSPACE</div>
-  <nav aria-label="Dashboard sections"><a href="#overview" class="nav-link active"><span aria-hidden="true">▦</span> Overview</a><a href="#rooms" class="nav-link"><span aria-hidden="true">▤</span> Rooms</a><a href="#reservations" class="nav-link"><span aria-hidden="true">◷</span> Reservations</a><a href="#new-reservation" class="nav-link"><span aria-hidden="true">⊕</span> New reservation</a></nav>
+  <nav aria-label="Dashboard sections"><a href="#overview" class="nav-link active"><span aria-hidden="true">▦</span> Overview</a><a href="#rooms" class="nav-link"><span aria-hidden="true">▤</span> Rooms</a><a href="#reservations" class="nav-link"><span aria-hidden="true">◷</span> Reservations</a><a href="#new-reservation" class="nav-link"><span aria-hidden="true">⊕</span> New reservation</a><a href="#housekeeping" class="nav-link"><span aria-hidden="true">◇</span> Housekeeping</a><a href="#maintenance" class="nav-link"><span aria-hidden="true">⚒</span> Maintenance</a><a href="#reports" class="nav-link"><span aria-hidden="true">▥</span> Reports</a></nav>
   <div class="sidebar-footer"><div class="demo-dot"></div><div><b>Demo workspace</b><small>Local data only</small></div></div>
 </aside>
 <main id="main">
@@ -30,9 +30,24 @@
 <div class="demo-banner"><strong>Fictional hotel demo</strong> <span>All stays and guest labels are synthetic. No real bookings, charges or personal data.</span></div>
 <div class="section-heading"><div><p class="section-kicker">AT A GLANCE</p><h2>Today's front desk</h2></div><span class="pill"><i></i> On-device data</span></div>
 <div id="metrics" class="metrics" aria-live="polite"></div>
+<div class="section-heading"><div><p class="section-kicker">FRONT DESK DIRECTORY</p><h2>10 operations workflows</h2></div></div>
+<div class="workflow-grid" aria-label="Available workflows">
+<a href="#overview"><span>01</span><strong>Daily overview</strong><small>Occupancy &amp; arrivals</small></a>
+<a href="#rooms"><span>02</span><strong>Room inventory</strong><small>Filter room statuses</small></a>
+<a href="#new-reservation"><span>03</span><strong>Availability search</strong><small>Check dates and rate</small></a>
+<a href="#reservations"><span>04</span><strong>Reservation register</strong><small>Filter by stay status</small></a>
+<a href="#new-reservation"><span>05</span><strong>Create reservation</strong><small>With date validation</small></a>
+<a href="#reservations"><span>06</span><strong>Guest check-in</strong><small>Eligibility and readiness</small></a>
+<a href="#reservations"><span>07</span><strong>Checkout / cancellation</strong><small>Release reserved rooms</small></a>
+<a href="#housekeeping"><span>08</span><strong>Housekeeping</strong><small>Cleaning and condition log</small></a>
+<a href="#maintenance"><span>09</span><strong>Maintenance</strong><small>Tickets and repair history</small></a>
+<a href="#reports"><span>10</span><strong>Forecast reporting</strong><small>Filter and export CSV</small></a>
+</div>
+<p id="operationMessage" class="operation-message" role="status"></p>
 </section>
 <section id="rooms">
-<div class="section-heading"><div><p class="section-kicker">ROOM INVENTORY</p><h2>Rooms &amp; occupancy</h2></div><div class="legend"><span><i class="available"></i> Available</span><span><i class="reserved"></i> Reserved</span><span><i class="occupied"></i> Occupied</span></div></div>
+<div class="section-heading"><div><p class="section-kicker">ROOM INVENTORY</p><h2>Rooms &amp; occupancy</h2></div><div class="legend"><span><i class="available"></i> Available</span><span><i class="reserved"></i> Reserved</span><span><i class="occupied"></i> Occupied</span><span><i class="maintenance"></i> Maintenance</span></div></div>
+<div class="filterbar"><label>Room type <select id="roomTypeFilter"><option value="all">All types</option></select></label><label>Room status <select id="roomStatusFilter"><option value="all">All statuses</option><option>Available</option><option>Reserved</option><option>Occupied</option><option>Maintenance</option></select></label></div>
 <div id="roomGrid" class="room-grid"></div>
 </section>
 <div class="split">
@@ -53,6 +68,23 @@
 </form>
 </section>
 </div>
+<section id="housekeeping">
+<div class="section-heading"><div><p class="section-kicker">ROOM READINESS</p><h2>Housekeeping tasks</h2></div><label class="filter-label">Condition <select id="houseFilter"><option value="all">All</option><option>Ready</option><option>Needs cleaning</option><option>Cleaning</option></select></label></div>
+<div id="houseSummary" class="summary-strip"></div>
+<div class="table-wrap"><table><thead><tr><th>Room</th><th>Room status</th><th>Condition</th><th>Next action</th></tr></thead><tbody id="hkRows"></tbody></table></div>
+<details class="history-panel"><summary>Room condition history</summary><div class="table-wrap"><table><thead><tr><th>Date</th><th>Room</th><th>Previous</th><th>New</th></tr></thead><tbody id="conditionRows"></tbody></table></div></details>
+</section>
+<section id="maintenance">
+<div class="section-heading"><div><p class="section-kicker">ASSET CONDITION</p><h2>Maintenance &amp; service history</h2></div><label class="filter-label">Ticket <select id="ticketFilter"><option value="all">All tickets</option><option value="open">Open</option><option value="closed">Resolved</option></select></label></div>
+<div class="maintenance-split"><form class="form-card" id="ticketForm"><h3>Report a simulated room issue</h3><p>An open ticket blocks new reservations and check-in for that room. Existing reservations are retained.</p><label>Room <select id="ticketRoom" required></select></label><label>Demo issue category <select id="ticketIssue" required></select></label><button class="btn btn-primary" id="ticketBtn" type="submit">Open maintenance ticket</button><p id="ticketMessage" role="status"></p></form>
+<div class="table-wrap"><table><thead><tr><th>Ticket / room</th><th>Issue</th><th>Opened</th><th>Closed</th><th>Impact / action</th></tr></thead><tbody id="ticketRows"></tbody></table></div></div>
+</section>
+<section id="reports">
+<div class="section-heading"><div><p class="section-kicker">OPERATIONS INTELLIGENCE</p><h2>Forward occupancy forecast</h2></div><button type="button" class="btn btn-ghost" id="exportForecast">Download CSV</button></div>
+<form class="form-card report-filter" id="forecastForm"><label>From (inclusive)<input type="date" required id="forecastStart"></label><label>To (exclusive)<input type="date" required id="forecastEnd"></label><label>Room type<select id="forecastType"><option value="all">All types</option></select></label><button class="btn btn-primary" type="submit">Run forecast</button></form>
+<p class="caption">Current reserved and checked-in stays only; current maintenance flags are shown separately. This is a projection, not historic occupancy or posted revenue.</p><p id="reportMessage" role="status"></p>
+<div id="forecastSummary" class="summary-strip"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Capacity</th><th>Booked</th><th>Blocked now</th><th>Booked &amp; blocked</th><th>Projected revenue</th></tr></thead><tbody id="forecastRows"></tbody></table></div>
+</section>
 <footer><span>Harbour House · Hotel Management System</span><span>Open-source demo · Local browser storage · MIT</span></footer>
 </div>
 </main>
