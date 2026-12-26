@@ -12,9 +12,10 @@ function message(text,error=false){['formMessage','operationMessage'].forEach(id
 function persist(){workspace={bookings,operations:ops};if(!H.saveWorkspace(storage,workspace))message('Session updated; browser storage is unavailable.',true);}
 function render() {
   const stats=H.dashboard(bookings,day,ops), metrics=$('metrics');metrics.replaceChildren();
-  [['Occupied rooms',stats.occupied+'/'+H.rooms.length,stats.occupancy+'% physical occupancy','▤'],['Available tonight',stats.available,'Unbooked room nights','◫'],['Arrivals / departures',stats.arrivals+' / '+stats.departures,'Front desk tasks','⇄'],['Projected room revenue',money(stats.projected),'Fictional nightly room rates','₹']].forEach(([label,value,detail,icon])=>{
+  [['Occupied rooms',stats.occupied+'/'+H.rooms.length,stats.occupancy+'% physical occupancy','▤'],['Available tonight',stats.available,'Unbooked room nights','◫'],['Arrivals / departures',stats.arrivals+' / '+stats.departures,'Front desk tasks','⇄'],['Projected room revenue',money(stats.projected),'Sample nightly room rates','₹']].forEach(([label,value,detail,icon])=>{
     const c=node('article',undefined,'metric');const heading=node('div',undefined,'metric-top');heading.append(node('span',label),node('i',icon)); c.append(heading,node('strong',value),node('small',detail)); metrics.append(c);
   });
+  renderOverviewCharts();
   const grid=$('roomGrid');grid.replaceChildren();
   H.rooms.forEach(room=>{
     const status=H.roomStatus(bookings,room.id,day,ops);if (($('roomTypeFilter').value!=='all'&&$('roomTypeFilter').value!==room.type)||($('roomStatusFilter').value!=='all'&&$('roomStatusFilter').value!==status))return;const card=node('article',undefined,'room-card '+status.toLowerCase());
@@ -61,7 +62,7 @@ $('arrival').min=day;$('arrival').value=day;$('departure').min=H.offset(day,1);$
 $('arrival').addEventListener('change',()=>{if(H.date($('arrival').value)){$('departure').min=H.offset($('arrival').value,1);if($('departure').value<=$('arrival').value)$('departure').value=$('departure').min;}renderAvailability();});
 $('departure').addEventListener('change',renderAvailability);$('roomSelect').addEventListener('change',renderAvailability);$('filter').addEventListener('change',render);
 $('bookingForm').addEventListener('submit',event=>{event.preventDefault();try{const r=H.create(bookings,{roomId:$('roomSelect').value,start:$('arrival').value,end:$('departure').value},day,ops);bookings.push(r);message(r.id+' created for '+r.guest+'.');persist();render();}catch(e){message(e.message,true);}});
-$('reset').addEventListener('click',()=>{if(window.confirm('Reset all demo reservations to the original fictional data?')){bookings=H.seed(day);ops=H.seedOps(day);$('filter').value='all';message('Demo reset.');persist();render();}});
+$('reset').addEventListener('click',()=>{if(window.confirm('Reset all demo reservations to the original sample records?')){bookings=H.seed(day);ops=H.seedOps(day);$('filter').value='all';message('Demo reset.');persist();render();}});
 document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));link.classList.add('active');}));
 function cellRow(tbody, values){const row=node('tr');values.forEach(v=>row.append(v instanceof HTMLElement?v:node('td',String(v))));tbody.append(row);}
 function badgeCell(text){const td=node('td');td.append(node('span',text,'status '+text.toLowerCase().replaceAll(' ','-')));return td;}
@@ -115,3 +116,18 @@ $('forecastStart').addEventListener('change',()=>{if(H.date($('forecastStart').v
 $('forecastForm').addEventListener('submit',e=>{e.preventDefault();renderForecast();});
 $('exportForecast').addEventListener('click',()=>{if(!reportRows.length)return;const file=new Blob([H.forecastCSV(reportRows)],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(file);const link=node('a');link.href=url;link.download='harbour-house-demo-forecast.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 render();
+
+function barChart(title,subtitle,rows,max){
+ const card=node('article',undefined,'overview-chart');card.append(node('h3',title),node('p',subtitle,'chart-subtitle'));
+ rows.forEach(([label,value,variant])=>{const row=node('div',undefined,'chart-row');const text=node('div',undefined,'chart-label');text.append(node('span',label),node('strong',String(value)));
+ const track=node('div',undefined,'chart-track');track.setAttribute('aria-hidden','true');const fill=node('span',undefined,'chart-fill '+variant);fill.style.width=(max?Math.max(0,Math.min(100,value/max*100)):0)+'%';track.append(fill);row.append(text,track);card.append(row);});
+ return card;
+}
+function renderOverviewCharts(){
+ const c=$('overviewCharts');c.replaceChildren();
+ const states=['Available','Reserved','Occupied','Maintenance'];
+ c.append(barChart('Room inventory','Today’s room status · count of '+H.rooms.length+' rooms',states.map((status,i)=>[status,H.rooms.filter(r=>H.roomStatus(bookings,r.id,day,ops)===status).length,['green','gold','clay','plum'][i]]),H.rooms.length));
+ c.append(barChart('Housekeeping readiness','Current cleaning condition across all rooms',H.HK.map((status,i)=>[status,H.rooms.filter(r=>ops.housekeeping[r.id]===status).length,['green','gold','clay'][i]]),H.rooms.length));
+ const horizon=H.forecast(bookings,ops,day,H.offset(day,7));
+ c.append(barChart('Seven-night demand','Reserved and checked-in rooms · forecast, not actual occupancy',horizon.map(r=>[fmt(r.date),r.booked,'green']),H.rooms.length));
+}

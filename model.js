@@ -1,4 +1,4 @@
-/* Harbour House — local, fictional hotel operations model. */
+/* Harbour House — browser-local hotel operations model. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;

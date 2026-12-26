@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10382f">
 <title>Harbour House | Hotel Management System</title>
-<meta name="description" content="A local-only, fictional hotel management demo with room availability, reservations and check-in workflows.">
+<meta name="description" content="A local-only hotel management demo with room availability, reservations and check-in workflows.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="model.js"></script>
 <script defer src="app.js"></script>
-<link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
+<link rel="icon" type="image/svg+xml" href="./mark.svg"><script defer src="./tour.js"></script></head>
 <body>
 <a class="skip-link" href="#main">Skip to dashboard</a>
 <div class="shell">
@@ -20,16 +20,18 @@
   <div class="sidebar-footer"><div class="demo-dot"></div><div><b>Demo workspace</b><small>Local data only</small></div></div>
 </aside>
 <main id="main">
-<header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> Hotel management</div><div class="header-actions"><span id="todayLabel"></span><button type="button" class="btn btn-ghost" id="reset">Reset demo</button></div></header>
+<header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> Hotel management</div><div class="header-actions"><span id="todayLabel"></span><button type="button" id="site-tour-open">Explore guide</button><button type="button" class="btn btn-ghost" id="reset">Reset demo</button></div></header>
 <div class="page">
 <section id="overview">
 <div class="hero">
 <div><span class="eyebrow"><span class="tiny-dot"></span> FRONT DESK &amp; ROOM OPERATIONS</span><h1>Good day,<br><em>Harbour House.</em></h1><p>See guest activity, plan a stay and manage today's rooms in one calm workspace.</p><a class="btn btn-cream" href="#new-reservation">+ New reservation</a></div>
 <div class="hero-visual" aria-hidden="true"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-caption"><strong>10</strong><small>ROOM INVENTORY</small></div></div>
 </div>
-<div class="demo-banner"><strong>Fictional hotel demo</strong> <span>All stays and guest labels are synthetic. No real bookings, charges or personal data.</span></div>
+<div class="demo-banner"><strong>Hotel operations demo</strong> <span>All stays and guest labels are synthetic. No real bookings, charges or personal data.</span></div>
 <div class="section-heading"><div><p class="section-kicker">AT A GLANCE</p><h2>Today's front desk</h2></div><span class="pill"><i></i> On-device data</span></div>
 <div id="metrics" class="metrics" aria-live="polite"></div>
+<section class="visual-dashboard" aria-label="Hotel operations charts"><div class="section-heading"><div><p class="section-kicker">PROPERTY SIGNALS</p><h2>Live operations charts</h2></div><span class="pill"><i></i> Current sample workspace</span></div><div id="overviewCharts" class="overview-charts"></div></section>
+<div class="community-callout"><div><p class="section-kicker">OPEN SOURCE COMMUNITY</p><h2>Help build a better front desk.</h2><p>Share feature ideas, usability feedback, and contribution proposals.</p></div><a class="btn btn-primary" href="https://github.com/Vikram-Pagadala/hotel-management-system/discussions" target="_blank" rel="noopener noreferrer">Join GitHub Discussions ↗</a></div>
 <div class="section-heading"><div><p class="section-kicker">FRONT DESK DIRECTORY</p><h2>10 operations workflows</h2></div></div>
 <div class="workflow-grid" aria-label="Available workflows">
 <a href="#overview"><span>01</span><strong>Daily overview</strong><small>Occupancy &amp; arrivals</small></a>
@@ -61,7 +63,7 @@
 <p>Demo guest labels are generated automatically.</p>
 <div class="date-grid"><label>Arrival <input required id="arrival" type="date"></label><label>Departure <input required id="departure" type="date"></label></div>
 <label>Available room <select required id="roomSelect"></select></label>
-<div id="estimate" class="estimate" aria-live="polite">Select dates and a room to see a fictional estimate.</div>
+<div id="estimate" class="estimate" aria-live="polite">Select dates and a room to see a simulated estimate.</div>
 <button type="submit" class="btn btn-primary" id="bookBtn">Create demo reservation</button>
 <p id="formMessage" role="status"></p>
 <small>Dates use a half-open range: departure day is available for a new arrival.</small>

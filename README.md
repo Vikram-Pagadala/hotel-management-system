@@ -2,7 +2,15 @@
 
 ![Harbour House logo](logo.svg)
 
-A responsive, browser-only front desk operations demo built with plain HTML, CSS and JavaScript. Harbour House is a fictional hotel; the ten rooms, reservations and rates are synthetic, and the application automatically generates fictional guest labels.
+A responsive, browser-only front desk operations demo built with plain HTML, CSS and JavaScript. Harbour House includes ten sample rooms, reservations and illustrative rates, with automatically generated sample guest labels.
+
+
+
+The welcome dashboard includes live room-status and housekeeping counts and a seven-night booked-room demand forecast from the current sample workspace. Bars represent counts, not invented performance metrics. Use GitHub Discussions to share feature suggestions or contribution ideas.
+
+## Explore the site
+
+The first-visit walkthrough navigates to the actual working sections. Select **Explore guide** in the header anytime to reopen it, or read the [feature guide](GUIDE.md) for a step-by-step tour. The walkthrough does not modify workspace records.
 
 ## Run the demo
 
@@ -20,13 +28,13 @@ The dashboard includes a directory linking directly to these working sections:
 
 1. Daily overview: occupied/available rooms, arrivals, departures and simulated nightly revenue.
 2. Room inventory: ten units, room-type and availability/status filters.
-3. Availability search: find rooms for a date range with an estimated fictional rate.
+3. Availability search: find rooms for a date range with an illustrative rate.
 4. Reservation register: view stays and filter by reservation status.
-5. Create reservation: add a collision-checked reservation with an automatically generated fictional guest label.
+5. Create reservation: add a collision-checked reservation with an automatically generated sample guest label.
 6. Guest check-in: requires an eligible arrival, no maintenance ticket, no remaining guest and a ready room.
 7. Checkout and cancellation: close a current stay or cancel a reservation, releasing date inventory; checkout marks the room as needing cleaning.
 8. Housekeeping: filter rooms by condition, advance Ready → Needs cleaning → Cleaning → Ready and review the condition history.
-9. Maintenance: open fixed-category fictional tickets, view open/resolved history, see impacted upcoming reservations and resolve tickets.
+9. Maintenance: open fixed-category sample tickets, view open/resolved history, see impacted upcoming reservations and resolve tickets.
 10. Forward occupancy forecast: filter by date range and room type, inspect room-night demand, blocked inventory and simulated projected rates, download CSV.
 
 Reset the workspace to the original synthetic dataset using the reset button. Reservation, maintenance and housekeeping state persist together in local storage where available. The new workspace migrates the former version's valid reservation data without deleting it.
@@ -65,7 +73,7 @@ In the repository's Settings → Pages, select **Deploy from a branch**, choose 
 Use Node.js 20 or later:
 
 ```sh
-node --test test.js
+node --test test.js tour.test.cjs entrypoint.test.cjs
 node --check app.js
 ```
 
@@ -73,7 +81,7 @@ The tests cover seeded inventory, date arithmetic, conflicting and adjacent book
 
 ## Limitations and privacy
 
-This is a local-only learning and portfolio project, not a real booking platform or property management system. It has no authentication, payments, room assignment service, accounting, real customer data, notifications, live availability, concurrent booking control or server storage. Rates and revenue are fictional estimates. State can be lost by clearing browser storage, and concurrent tabs may override each other's local state. The UI has no real guest identity fields. Do not enter real personal information or use it to make operational decisions.
+This is a local-only learning and portfolio project, not a real booking platform or property management system. It has no authentication, payments, room assignment service, accounting, real customer data, notifications, live availability, concurrent booking control or server storage. Rates and revenue are illustrative estimates. State can be lost by clearing browser storage, and concurrent tabs may override each other's local state. The UI has no real guest identity fields. Do not enter real personal information or use it to make operational decisions.
 
 ## Community
 
