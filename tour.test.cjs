@@ -21,7 +21,7 @@ function harness(initialStore={},hash=''){
  }
  const body=new MockNode('body'),opener=new MockNode('site-tour-open');nodes.set(opener.id,opener);
  document.body=body;document.activeElement=body;document.createElement=()=>new MockNode('');document.getElementById=id=>nodes.get(id);
- document.querySelector=()=>{if(!nodes.has('target'))nodes.set('target',new MockNode('target'));return nodes.get('target')};
+ document.querySelector=selector=>{if(!nodes.has(selector))nodes.set(selector,new MockNode(selector));nodes.set('target',nodes.get(selector));return nodes.get(selector)};
  const ctx={document,location:{hash},window:{addEventListener:(k,f)=>windows[k]=f},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout:f=>f()};
  vm.runInNewContext(code,ctx);
  return {nodes,storage,ctx};
@@ -30,7 +30,7 @@ test('first visit opens walkthrough; next, back, skip and reopen work',()=>{
  const {nodes,storage,ctx}=harness({workspace:'unchanged'});
  const get=id=>nodes.get('site-tour-'+id);
  assert.equal(get('panel').hidden,false);assert.match(get('progress').textContent,/STEP 1 OF/);assert.equal(get('prev').disabled,true);assert.equal(get('open').attrs['aria-expanded'],'true');
- get('next').click();assert.match(get('progress').textContent,/STEP 2 OF/);assert.ok(ctx.location.hash);assert.equal(nodes.get('target').scrolled,true);
+ const firstTarget=nodes.get('target');get('next').click();assert.match(get('progress').textContent,/STEP 2 OF/);assert.equal(ctx.location.hash,'#rooms');assert.equal(nodes.get('target').id,'#roomTypeFilter');assert.equal(nodes.get('target').scrolled,true);assert.equal(firstTarget.classList.values.has('site-tour-target'),false);get('locate').click();assert.equal(ctx.document.activeElement,nodes.get('target'));
  get('prev').click();assert.match(get('progress').textContent,/STEP 1 OF/);
  get('skip').click();assert.equal(get('panel').hidden,true);assert.equal(get('open').attrs['aria-expanded'],'false');
  assert.equal(storage.get('workspace'),'unchanged');assert.equal([...storage].filter(([k,v])=>k.endsWith('-tour-dismissed-v1')&&v==='1').length,1);
@@ -42,3 +42,5 @@ test('dismissal prevents automatic opening, manual reopen and finish still work'
  get('open').click();assert.equal(get('panel').hidden,false);
  let count=0;while(!get('panel').hidden&&count++<20)get('next').click();assert.ok(count<20);assert.equal(get('panel').hidden,true);
 });
+
+test('entry cache-busts guide and targets actual controls rather than headings',()=>{const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');assert.match(html,/tour\.js\?v=20261227-guide2/);assert.match(html,/guide\.css\?v=20261227-guide2/);for(const id of ['roomTypeFilter','arrival','departure','roomSelect','bookBtn','filter','houseFilter','ticketRoom','forecastStart','exportForecast']){assert.ok(html.includes('id="'+id+'"'));assert.ok(code.includes('"#'+id+'"'))}assert.doesNotMatch(code,/"#\w+ \.section-heading"/)});
