@@ -128,6 +128,7 @@ function renderOverviewCharts(){
  const states=['Available','Reserved','Occupied','Maintenance'];
  c.append(barChart('Room inventory','Today’s room status · count of '+H.rooms.length+' rooms',states.map((status,i)=>[status,H.rooms.filter(r=>H.roomStatus(bookings,r.id,day,ops)===status).length,['green','gold','clay','plum'][i]]),H.rooms.length));
  c.append(barChart('Housekeeping readiness','Current cleaning condition across all rooms',H.HK.map((status,i)=>[status,H.rooms.filter(r=>ops.housekeeping[r.id]===status).length,['green','gold','clay'][i]]),H.rooms.length));
- const horizon=H.forecast(bookings,ops,day,H.offset(day,7));
- c.append(barChart('Seven-night demand','Reserved and checked-in rooms · forecast, not actual occupancy',horizon.map(r=>[fmt(r.date),r.booked,'green']),H.rooms.length));
+ const days=Number(document.getElementById('dashboard-horizon')?.value||7);
+ const horizon=H.forecast(bookings,ops,day,H.offset(day,days));
+ c.append(barChart(days+'-night demand','Reserved and checked-in rooms · forecast, not actual occupancy',horizon.map(r=>[fmt(r.date),r.booked,'green']),H.rooms.length));
 }
