@@ -62,7 +62,7 @@ $('arrival').min=day;$('arrival').value=day;$('departure').min=H.offset(day,1);$
 $('arrival').addEventListener('change',()=>{if(H.date($('arrival').value)){$('departure').min=H.offset($('arrival').value,1);if($('departure').value<=$('arrival').value)$('departure').value=$('departure').min;}renderAvailability();});
 $('departure').addEventListener('change',renderAvailability);$('roomSelect').addEventListener('change',renderAvailability);$('filter').addEventListener('change',render);
 $('bookingForm').addEventListener('submit',event=>{event.preventDefault();try{const r=H.create(bookings,{roomId:$('roomSelect').value,start:$('arrival').value,end:$('departure').value},day,ops);bookings.push(r);message(r.id+' created for '+r.guest+'.');persist();render();}catch(e){message(e.message,true);}});
-$('reset').addEventListener('click',()=>{if(window.confirm('Reset all demo reservations to the original sample records?')){bookings=H.seed(day);ops=H.seedOps(day);$('filter').value='all';message('Demo reset.');persist();render();}});
+$('reset').addEventListener('click',()=>{if(window.confirm('Reset all sample reservations to the original sample records?')){bookings=H.seed(day);ops=H.seedOps(day);$('filter').value='all';message('Sample records restored.');persist();render();}});
 document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));link.classList.add('active');}));
 function cellRow(tbody, values){const row=node('tr');values.forEach(v=>row.append(v instanceof HTMLElement?v:node('td',String(v))));tbody.append(row);}
 function badgeCell(text){const td=node('td');td.append(node('span',text,'status '+text.toLowerCase().replaceAll(' ','-')));return td;}

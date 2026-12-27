@@ -18,7 +18,7 @@ const config = {
       "Create a reservation",
       "#new-reservation",
       "#new-reservation .section-heading",
-      "Choose an arrival and departure. Select a free room to see the simulated rate, then create a demo reservation. Overlapping stays are rejected."
+      "Choose an arrival and departure. Select a free room to see the simulated rate, then create a reservation. Overlapping stays are rejected."
     ],
     [
       "Check in and check out",
@@ -42,7 +42,7 @@ const config = {
       "Reports and local reset",
       "#reports",
       "#reports .section-heading",
-      "Choose a forward date range and room type. Review the forecast and download CSV; it is a projection, not actual revenue. Use Reset demo in the header to restore sample records."
+      "Choose a forward date range and room type. Review the forecast and download CSV; it is a projection, not actual revenue. Use Reset sample records in the header to restore sample records."
     ]
   ]
 };
@@ -105,5 +105,6 @@ const config = {
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
   window.addEventListener('hashchange',()=>setTimeout(highlight,50));
   let dismissed=false;try{dismissed=localStorage.getItem(key)==='1';}catch{}
-  if(!dismissed)open(false);
+  if(!dismissed){if(document.body.dataset?.access==='locked')window.addEventListener('workspace:open',()=>open(false),{once:true});else open(false);}
+  window.addEventListener('workspace:close',close);
 })();

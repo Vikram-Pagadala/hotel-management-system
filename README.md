@@ -88,3 +88,10 @@ This is a local-only learning and portfolio project, not a real booking platform
 Please share feature ideas, questions, or general feedback in GitHub Discussions, and report reproducible bugs through GitHub Issues. Interested in improving accessibility, availability-calendar views, occupancy analytics, room maintenance, or localization? Discuss the direction before opening a large implementation PR. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
 
 MIT-licensed. See [LICENSE](LICENSE).
+
+
+## Workspace entry and responsive navigation
+
+Open the homepage and use the public workspace account: `admin@harbourhouse.com` with `Admin#3696` (or select **Use public workspace account**). The home screen opens the existing interactive dashboard and its workflow guide; **Sign out** closes this local interface. This is not server-side authentication, an authorization boundary, or suitable for private information. The source and account are public, and records remain in browser storage; do not enter real personal information.
+
+Use the workflow cards to move between core operations and the illustrative location map. The online reservation form checks availability and validates stay dates against the local sample inventory. It does not send a booking or charge a guest.
