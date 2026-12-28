@@ -43,3 +43,7 @@ The workspace runs locally in the browser using sample records. It is an educati
 Open the homepage and use the public workspace account: `admin@harbourhouse.com` with `Admin#3696` (or select **Use public workspace account**). The home screen opens the existing interactive dashboard and its workflow guide; **Sign out** closes this local interface. This is not server-side authentication, an authorization boundary, or suitable for private information. The source and account are public, and records remain in browser storage; do not enter real personal information.
 
 Use the workflow cards to move between core operations and the illustrative location map. The online reservation form checks availability and validates stay dates against the local sample inventory. It does not send a booking or charge a guest.
+
+## Communication drafts / WhatsApp
+
+Choose **WhatsApp drafts** near the top of the local workspace. The page suggests a generic message purpose based on the current workflow. Select a template, review, then choose **Open WhatsApp** to open the unedited template in WhatsApp and select a recipient yourself. Edit and copy a draft locally; edited drafts never enter the WhatsApp URL. No recipient is preset. Messages are not sent automatically, no API or webhook is used, and no record is accessed by the draft feature. Never enter personal, medical, employee, student, financial, account, or other sensitive information. The chosen fixed template is handed to WhatsApp only on your explicit click.
