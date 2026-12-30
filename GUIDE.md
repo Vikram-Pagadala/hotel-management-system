@@ -40,7 +40,7 @@ The workspace runs locally in the browser using sample records. It is an educati
 
 ## Workspace entry and responsive navigation
 
-Open the homepage and use the public workspace account: `admin@harbourhouse.com` with `Admin#3696` (or select **Use public workspace account**). The home screen opens the existing interactive dashboard and its workflow guide; **Sign out** closes this local interface. This is not server-side authentication, an authorization boundary, or suitable for private information. The source and account are public, and records remain in browser storage; do not enter real personal information.
+Open the homepage and use the public workspace account: `admin@harbourhouse.com` with `Admin#9999` (or select **Use public workspace account**). The home screen opens the existing interactive dashboard and its workflow guide; **Sign out** closes this local interface. This is not server-side authentication, an authorization boundary, or suitable for private information. The source and account are public, and records remain in browser storage; do not enter real personal information.
 
 Use the workflow cards to move between core operations and the illustrative location map. The online reservation form checks availability and validates stay dates against the local sample inventory. It does not send a booking or charge a guest.
 
