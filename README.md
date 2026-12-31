@@ -81,7 +81,7 @@ The tests cover seeded inventory, date arithmetic, conflicting and adjacent book
 
 ## Limitations and privacy
 
-This is a local-only learning and portfolio project, not a real booking platform or property management system. It has no authentication, payments, room assignment service, accounting, real customer data, notifications, live availability, concurrent booking control or server storage. Rates and revenue are illustrative estimates. State can be lost by clearing browser storage, and concurrent tabs may override each other's local state. The UI has no real guest identity fields. Do not enter real personal information or use it to make operational decisions.
+This is a local-only learning and portfolio project, not a real booking platform or property management system. It has no authentication, payments, room assignment service, accounting, real customer data, notifications, live availability, concurrent booking control or server storage. Rates and revenue are illustrative Indian rupee (INR) amounts, independent of workforce rates stored in integer paise. State can be lost by clearing browser storage, and concurrent tabs may override each other's local state. The UI has no real guest identity fields. Do not enter real personal information or use it to make operational decisions.
 
 ## Community
 
