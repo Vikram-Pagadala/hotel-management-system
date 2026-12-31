@@ -42,7 +42,7 @@ function render() {
     if(!options.length)actions.append(node('span','—','muted'));
     tr.append(guest,node('td',b.roomId),stay,badge,actions);rows.append(tr);
   });
-  renderAvailability();renderHousekeeping();renderMaintenance();renderForecast();
+  renderAvailability();renderHousekeeping();renderMaintenance();renderForecast();globalThis.PortfolioReports?.refresh();
 }
 function renderAvailability(){
   const a=$('arrival').value,b=$('departure').value,select=$('roomSelect'),prior=select.value;
@@ -132,3 +132,12 @@ function renderOverviewCharts(){
  const horizon=H.forecast(bookings,ops,day,H.offset(day,days));
  c.append(barChart(days+'-night demand','Reserved and checked-in rooms · forecast, not actual occupancy',horizon.map(r=>[fmt(r.date),r.booked,'green']),H.rooms.length));
 }
+
+function buildPortfolioReports(){
+ const P=globalThis.PortfolioReports;
+ return [
+ {id:'reservations',title:'Reservations',dated:true,note:'Filters the recorded arrival date, inclusive. Departure is shown for context. Stay estimates use sample nightly INR rates; cancelled stays contribute zero. Not collected revenue.',headers:['Arrival','Departure','Reservation ID','Room','Status','Nights','Stay estimate (INR)'],rows:bookings.map(b=>({start:b.start,end:b.start,status:b.status,cells:[b.start,b.end,b.id,b.roomId,b.status,H.nights(b.start,b.end),P.cash(b.status==='Cancelled'?0:H.nights(b.start,b.end)*b.rate)]})),totals:r=>[['Stay estimates',P.inr(P.sum(r,6))],['Non-cancelled nights',P.sum(r.filter(x=>x.status!=='Cancelled'),5)]]},
+ {id:'maintenance',title:'Maintenance tickets',dated:true,note:'Filters the recorded ticket-open date, inclusive. No monetary information is stored for tickets.',headers:['Opened','Closed','Ticket','Room','Issue','Status'],rows:ops.tickets.map(t=>({start:t.opened,end:t.opened,status:t.closed?'Resolved':'Open',cells:[t.opened,t.closed||'Open',t.id,t.roomId,t.issue,t.closed?'Resolved':'Open']}))}
+ ];
+}
+window.addEventListener?.('load',()=>globalThis.PortfolioReports?.mount(document.getElementById('reports'),'Harbour House',buildPortfolioReports),{once:true});
