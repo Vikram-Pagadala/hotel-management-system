@@ -73,3 +73,28 @@ test('new workspace persistence and migration preserve legacy reservations',()=>
  workspace.operations=H.openTicket(workspace.operations,data,'104','Lighting',day);
  assert.equal(H.saveWorkspace(storage,workspace),true);assert.deepEqual(H.loadWorkspace(storage,day),workspace);
 });
+
+const reportApi=require('./report-kit.js');
+
+test('filtered reports preserve inclusive ranges, status and undated records',()=>{
+ const {filterRows}=reportApi;
+ const rows=[{start:'2027-01-01',end:'2027-01-02',status:'Open',cells:[1]},{start:'2027-01-03',end:'2027-01-03',status:'Closed',cells:[2]}];
+ assert.equal(filterRows(rows,'2027-01-02','2027-01-02').length,1);
+ assert.equal(filterRows(rows,'2027-01-03','2027-01-03','Closed').length,1);
+ assert.equal(filterRows(rows,'2027-01-04','2027-01-05').length,0);
+ assert.throws(()=>filterRows(rows,'2027-02-30',''));
+ assert.throws(()=>filterRows(rows,'2027-01-03','2027-01-02'));
+ assert.equal(filterRows([{status:'Open',cells:[3]}],'2027-01-01','2027-01-01','Open',false).length,1);
+ assert.equal(rows.length,2);
+});
+test('filtered CSV escapes formula strings, quotes, and integer INR paise',()=>{
+ const {toCSV,cash,inr,sum}=reportApi;
+ const rows=[{cells:['=cmd()','a,"b"',cash(12500,100)]},{cells:[' \t@formula','sample',cash(2500,100)]}];
+ const csv=toCSV(['label','detail','net_inr_paise'],rows);
+ assert.ok(csv.includes("\"'=cmd()\""));
+ assert.ok(csv.includes('"a,""b"""'));
+ assert.ok(csv.includes('"12500"'));
+ assert.ok(csv.includes("\"' \t@formula\""));
+ assert.equal(sum(rows,2),15000);
+ assert.equal(inr(15000,100),'₹150.00');
+});
