@@ -28,3 +28,6 @@ body[data-access=locked] #access-workspace,body[data-access=locked]>.skip,body[d
   #access-workspace .demo-banner{flex-wrap:wrap}
   #access-workspace .filterbar>*{max-width:100%;min-width:0}
 }
+
+/* Login control: accessible password visibility and feedback for confirmed workspace opening. */
+.access-password-field{position:relative}.access-password-field #access-password{padding-inline-end:86px}.access-card #access-password-toggle{position:absolute;inset-inline-end:4px;top:1px;min-height:44px;width:76px;padding:0 8px;background:transparent;color:var(--apple-text,currentColor);border:0;border-radius:8px;font-size:.85rem}.access-card #access-password-toggle:hover{background:var(--apple-surface,#f2f7f0)}.access-card #access-message:empty{display:none}.access-card .motion-account .access-fill{margin-top:4px}#access-success{margin:12px 18px;padding:12px 14px;border:1px solid var(--apple-border,#a8c4b2);border-radius:10px;background:var(--apple-surface,#fff);color:var(--apple-text,#19352c);font-weight:650}#access-success[hidden]{display:none!important}
