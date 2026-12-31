@@ -114,3 +114,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 #access-workspace .wa-drafts-icon{background:var(--apple-soft)!important;color:var(--apple-accent)!important}
+
+/* Give tinted room-status legend labels breathing room without adding outlines. */
+#access-workspace .legend span{display:inline-flex;align-items:center;gap:5px;line-height:1.35;padding:4px 7px;border-radius:6px}
+#access-workspace .legend i{flex:none}
