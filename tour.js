@@ -66,8 +66,9 @@ const config = {
       "Export the forecast",
       "#reports",
       "#exportForecast",
-      "Click the outlined Download CSV button to download the currently displayed forecast when available. Finish closes this guide."
-    ]
+      "Click the outlined Download CSV button to download the currently displayed forecast when available."
+    ],
+    ["Reports & exports","#reports",".report-kit select","Choose the outlined Report type, then Status and From/To dates if available. Use Export filtered CSV or Print / Save as PDF for matching rows. Reset filters clears the choices. Finish closes the guide."]
   ]
 };
 (() => {
