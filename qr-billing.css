@@ -1,10 +1,17 @@
-/* QR-verified billing fraud control */
-.qr-summary{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
-.qr-summary div{background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:.6rem .9rem;min-width:7rem}
-.qr-summary strong{display:block;font-size:1.3rem}
-.qr-bill{display:flex;gap:1rem;align-items:flex-start;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:1rem;margin:.75rem 0;background:var(--card,#fff)}
-.qr-code{display:grid;grid-template-columns:repeat(11,7px);grid-template-rows:repeat(11,7px);gap:1px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,.15);border-radius:8px;flex:none}
+/* QR-verified billing fraud control — theme-aware, responsive */
+.qr-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.5rem,100%),1fr));gap:.75rem;margin:1rem 0}
+.qr-summary>div{background:var(--apple-surface,#fff);color:var(--apple-text,#1d1d1f);border:1px solid var(--apple-border,#dadade);border-radius:12px;padding:.7rem .9rem;min-width:0;overflow-wrap:anywhere}
+.qr-summary strong{display:block;font-size:1.35rem;line-height:1.15;color:var(--apple-text,#1d1d1f)}
+.qr-summary span{color:var(--apple-muted,#555);font-size:.82rem}
+.qr-bill{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;border:1px solid var(--apple-border,#dadade);border-radius:14px;padding:1rem;margin:.75rem 0;background:var(--apple-surface,#fff);color:var(--apple-text,#1d1d1f);min-width:0;overflow-wrap:anywhere}
+.qr-bill>*{min-width:0;flex:1 1 14rem}
+.qr-code{display:grid;grid-template-columns:repeat(11,7px);grid-template-rows:repeat(11,7px);gap:1px;background:#fff;padding:6px;border:1px solid var(--apple-border,#ccc);border-radius:8px;flex:0 0 auto!important}
 .qr-code i{background:#fff}.qr-code i.on{background:#10382f}
 .qr-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-top:.6rem}
-.qr-audit{max-height:16rem;overflow:auto}
-@media (max-width:640px){.qr-bill{flex-direction:column}}
+.qr-actions>*{min-width:0;max-width:100%}
+.qr-audit{max-height:16rem;overflow:auto;overflow-wrap:anywhere;color:var(--apple-text,#1d1d1f)}
+:root[data-theme="dark"] .qr-summary>div,:root[data-theme="dark"] .qr-bill{background:#1a2d25;color:#f0f9f3;border-color:#36554a}
+:root[data-theme="dark"] .qr-summary strong{color:#f0f9f3}
+:root[data-theme="dark"] .qr-summary span{color:#b3d0bf}
+@media (max-width:640px){.qr-bill{flex-direction:column}.qr-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.qr-summary{grid-template-columns:minmax(0,1fr)}}
