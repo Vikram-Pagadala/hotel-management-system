@@ -1,0 +1,36 @@
+/* Harbour House UI fix: responsive fit, no overlap/overflow, dark contrast. Loaded last. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+body{overflow-wrap:break-word}
+img,svg,video,canvas{max-width:100%;height:auto}
+main,.page,section,.shell,.split,.maintenance-split,.access-grid{min-width:0;max-width:100%}
+h1,h2,h3,p,span,small,strong,a,li,td,th,label{overflow-wrap:anywhere}
+.topbar,.header-actions,.section-heading,.filterbar,.legend,.demo-banner,.community-callout,.wa-drafts-card,footer{flex-wrap:wrap!important;min-width:0}
+.header-actions>*{max-width:100%}
+.btn,button,input,select,textarea{max-width:100%;min-width:0;white-space:normal}
+.metrics,.workflow-grid,.room-grid,.overview-charts,.insights,.summary-strip,.access-map{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))!important;min-width:0}
+.split,.maintenance-split{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
+.date-grid,.report-filter{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
+.table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+table{min-width:0}
+.hero{min-width:0;overflow:hidden}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08}
+.hero-visual,.dentora-hero-mark{max-width:100%}
+dialog{width:min(520px,calc(100vw - 2rem));max-width:calc(100vw - 2rem)}
+/* Dark-mode contrast for cards/stats/text everywhere */
+:root[data-theme="dark"] body{color:#f0f9f3}
+:root[data-theme="dark"] :is(.metric,.room-card,.form-card,.table-wrap,.workflow-grid>a,.summary-strip span,.qr-summary>div,.qr-bill,.overview-chart,.insight-card,.history-panel){background:#1a2d25!important;color:#f0f9f3!important;border-color:#36554a!important}
+:root[data-theme="dark"] :is(.metric strong,.metric span,.metric small,.room-card strong,.qr-summary strong,.qr-summary span){color:#f0f9f3!important}
+:root[data-theme="dark"] :is(input,select,textarea){background:#12241e!important;color:#f0f9f3!important;border-color:#36554a!important}
+:root[data-theme="dark"] :is(th,td){color:#f0f9f3}
+@media (max-width:900px){
+ .shell,#access-workspace{grid-template-columns:minmax(0,1fr)!important}
+ .sidebar{position:static!important;width:auto!important;max-width:100%}
+ .sidebar nav{display:flex;flex-wrap:wrap;gap:.4rem}
+ .page{padding-inline:clamp(.75rem,4vw,1.5rem)}
+}
+@media (max-width:560px){
+ .metrics,.workflow-grid,.room-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .topbar{align-items:flex-start}
+}
+@media (max-width:380px){.metrics,.workflow-grid,.room-grid{grid-template-columns:minmax(0,1fr)!important}}
