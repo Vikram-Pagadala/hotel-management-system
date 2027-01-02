@@ -49,3 +49,69 @@ dialog{width:min(520px,calc(100vw - 2rem));max-width:calc(100vw - 2rem)}
 .topbar button{min-height:34px!important;padding:6px 14px!important;border-radius:999px!important;font-size:.84rem!important;font-weight:600;line-height:1;white-space:nowrap;box-shadow:none!important}
 @media(max-width:1100px){.topbar{gap:8px}.topbar .breadcrumbs{margin-right:0;width:100%}.topbar .header-actions,.topbar .apple-tools{margin-left:0}}
 @media(max-width:640px){.topbar button{padding:6px 10px!important;font-size:.8rem!important}.topbar #todayLabel{display:none}}
+
+/* ===== Full-section UI audit fixes 2027-01-02 ===== */
+/* Anchors not clipped under sticky topbar */
+section[id],.section-heading,h2[id]{scroll-margin-top:96px}
+html{scroll-behavior:smooth}
+/* HIGH: charts - cards full width grid, labels never letter-wrap */
+.overview-charts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))!important;gap:16px;align-items:start}
+.overview-chart{min-width:0;padding:18px!important}
+.overview-chart h3{overflow-wrap:normal;word-break:normal}
+.chart-row{display:grid!important;grid-template-columns:minmax(110px,1fr) minmax(80px,2fr)!important;gap:10px;align-items:center;margin:8px 0}
+.chart-label{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.chart-label span{overflow-wrap:normal!important;word-break:normal!important;white-space:normal}
+.chart-track{min-width:0}
+.apple-chart-svg{width:100%;max-width:420px;height:auto;display:block;margin:6px auto}
+.apple-chart-value{display:grid!important;grid-template-columns:minmax(100px,1.2fr) minmax(70px,2fr) auto!important;gap:10px;align-items:center;width:100%;text-align:left;padding:6px 8px}
+.apple-chart-value span{overflow-wrap:normal!important;word-break:normal!important}
+.apple-chart-value svg{width:100%;height:14px;min-width:0}
+.apple-chart-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.apple-chart-tools button{min-height:34px!important;padding:5px 12px!important}
+/* Dialogs: close top-right, no clipped hero/eyebrow after close */
+dialog{padding:22px!important}
+dialog .apple-dialog-close,dialog>button:first-of-type{position:absolute;top:12px;right:12px}
+dialog{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:visible;line-height:1.5;padding:2px 0}
+.hero{overflow:visible!important}
+.hero .btn{white-space:normal}
+.hero .btn::after{content:none}
+/* MEDIUM: reservations split full width, table not squeezed */
+.split{grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))!important;gap:20px;align-items:start}
+.table-wrap table{width:100%}
+td,th{overflow-wrap:normal!important;word-break:normal!important;vertical-align:middle;padding:10px 12px!important}
+td button,.action-button,.apple-row-details{min-height:36px!important;padding:6px 12px!important;white-space:nowrap;margin:2px}
+.apple-table-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.apple-table-tools input,.apple-table-tools select{max-width:220px}
+/* Filter labels never break mid-word */
+.filter-label,.filterbar label,.section-heading label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;overflow-wrap:normal!important;word-break:normal!important}
+.filter-label select,.filterbar select{max-width:200px}
+/* Maintenance: roomier columns, pill no overlap */
+.maintenance-split{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))!important;gap:20px;align-items:start}
+.status{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:999px;margin:2px 4px 2px 0;vertical-align:middle}
+/* Notifications / alerts spacing + button-like Details */
+dialog li,dialog p{line-height:1.55;margin:.45em 0}
+.apple-row-details{border:1px solid var(--apple-border,#ccc)!important;border-radius:999px!important;background:var(--apple-surface,#fff)!important;cursor:pointer;font-weight:600}
+/* LOW fixes */
+.topbar button{letter-spacing:.01em}
+.room-card .status,.room-card [class*=badge]{white-space:nowrap}
+.form-card label{display:grid;gap:6px;margin:10px 0;overflow-wrap:normal!important}
+.form-card input,.form-card select,.form-card textarea{width:100%;max-width:520px;padding:10px 12px;border-radius:10px}
+#qr-form{max-width:640px}
+#qr-form input,#qr-form select{max-width:420px}
+#qr-table:disabled{opacity:.45}
+.qr-summary>div{min-height:0;padding:12px 14px}
+.qr-summary small{display:block;font-size:.82rem;opacity:.85;margin-top:2px}
+.report-kit button,#exportForecast{width:auto!important;max-width:320px}
+.access-map{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important;gap:14px}
+.access-map a{padding:22px 18px!important;display:grid;gap:6px;align-content:center;min-height:96px}
+#site-tour-skip,.site-tour button{color:inherit;opacity:1!important;font-weight:600}
+dialog label{display:grid;gap:6px;margin:10px 0;overflow-wrap:normal!important}
+dialog select,dialog input{max-width:100%;padding:9px 12px}
+.summary-strip{display:flex;flex-wrap:wrap;gap:10px}
+.summary-strip span{padding:8px 14px;border-radius:999px;white-space:nowrap}
+@media(max-width:700px){
+ .chart-row,.apple-chart-value{grid-template-columns:minmax(90px,1fr) minmax(60px,1.4fr) auto!important}
+ .split,.maintenance-split{grid-template-columns:minmax(0,1fr)!important}
+ section[id]{scroll-margin-top:130px}
+}

@@ -139,6 +139,9 @@
         if (k) { const r = attemptKot(state, k.dataset.kot); state = r.state; render(r.message); }
       } catch (err) { msg.textContent = err.message; }
     });
+    const kindEl=rootEl.querySelector('#qr-kind'), tableEl=rootEl.querySelector('#qr-table');
+    const syncKind=()=>{const dine=kindEl.value==='dine-in';tableEl.disabled=!dine;if(!dine)tableEl.value='';};
+    kindEl.addEventListener('change',syncKind);syncKind();
     render();
   }
   if (typeof document !== 'undefined') {
